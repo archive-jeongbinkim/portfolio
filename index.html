@@ -485,6 +485,17 @@
     #page-kumamoto .dt-services { top: 195px; }
     #page-kumamoto .dt-credit   { left: calc(50% + 15px); }
 
+    /* Archive zine_1 / re:read 공통 오버라이드 */
+    #page-archive-zine .dt-services, #page-reread .dt-services { left: calc(50% + 20px); top: 195px; }
+    #page-archive-zine .dt-credit,   #page-reread .dt-credit   { left: calc(50% + 55px); top: 200px; }
+    #page-archive-zine .detail-list, #page-reread .detail-list {
+      max-width: 580px; width: 100%;
+      margin: 0 auto;
+      align-items: center;
+    }
+    #page-archive-zine .detail-img, #page-reread .detail-img { width: 580px; }
+    #page-reread .detail-img.narrow { width: 326px; }
+
     /* Photo-1 타이틀 오버라이드 */
     #page-photo-1 .dt-name     { font-weight: 700; white-space: nowrap; left: 50%; transform: translateX(-50%); }
     #page-photo-1 .dt-services { font-style: italic; right: auto; left: calc(50% + 33px); transform: rotate(-7deg); transform-origin: left top; text-align: left; white-space: nowrap; top: 191px; }
@@ -501,7 +512,9 @@
       #page-issen .detail-list,
       #page-kumamoto .detail-list,
       #page-feel .detail-list,
-      #page-nuguna .detail-list {
+      #page-nuguna .detail-list,
+      #page-archive-zine .detail-list,
+      #page-reread .detail-list {
         max-width: 333px;
         width: 100%;
         margin-left: auto;
@@ -510,7 +523,10 @@
       #page-issen .detail-img,
       #page-kumamoto .detail-img,
       #page-feel .detail-img,
-      #page-nuguna .detail-img {
+      #page-nuguna .detail-img,
+      #page-archive-zine .detail-img,
+      #page-reread .detail-img,
+      #page-reread .detail-img.narrow {
         width: 100%;
         max-width: 333px;
       }
@@ -878,9 +894,59 @@
     </div>
   </div>
 
+  <!-- ══ ARCHIVE ZINE DETAIL ══ -->
+  <div id="page-archive-zine" class="detail-page">
+    <div class="detail-title-block">
+      <span class="dt-name">Archive zine_1</span>
+      <span class="dt-services" style="font-style:italic;">Archive Editorial</span>
+      <span class="dt-credit">Jeongbin Kim 2026</span>
+    </div>
+    <div class="detail-list">
+      <div class="detail-img"><img src="archive_zine_1.jpg" alt="Archive zine_1 01" /></div>
+      <div class="detail-img"><img src="archive_zine_2.jpg" alt="Archive zine_1 02" /></div>
+      <div class="detail-img"><img src="archive_zine_3.jpg" alt="Archive zine_1 03" /></div>
+    </div>
+  </div>
+
+  <!-- ══ RE:READ DETAIL ══ -->
+  <div id="page-reread" class="detail-page">
+    <div class="detail-title-block">
+      <span class="dt-name">re:read&nbsp; [Knulp]</span>
+      <span class="dt-services" style="font-style:italic;">Archive Editorial</span>
+      <span class="dt-credit">Jeongbin Kim 2026</span>
+    </div>
+    <div class="detail-list">
+      <div class="detail-img narrow"><img src="reread_1.jpg" alt="re:read 01" /></div>
+      <div class="detail-img narrow"><img src="reread_2.jpg" alt="re:read 02" /></div>
+      <div class="detail-img"><img src="reread_3.jpg" alt="re:read 03" /></div>
+      <div class="detail-img"><img src="reread_4.jpg" alt="re:read 04" /></div>
+      <div class="detail-img"><img src="reread_5.jpg" alt="re:read 05" /></div>
+      <div class="detail-img"><img src="reread_6.jpg" alt="re:read 06" /></div>
+      <div class="detail-img"><img src="reread_7.jpg" alt="re:read 07" /></div>
+      <div class="detail-img"><img src="reread_8.jpg" alt="re:read 08" /></div>
+      <div class="detail-img narrow"><img src="reread_9.jpg" alt="re:read 09" /></div>
+    </div>
+  </div>
+
   <!-- ══ DESIGN ══ -->
   <div id="page-design">
     <div class="design-list">
+
+      <div class="design-entry">
+        <div class="thumb" onclick="showDetail('archive-zine', 'design')"><img src="archive_zine.png" alt="Archive zine_1" /></div>
+        <div class="caption">
+          <span class="title latin">Archive zine_1</span>
+          <span class="year">2026</span>
+        </div>
+      </div>
+
+      <div class="design-entry">
+        <div class="thumb" onclick="showDetail('reread', 'design')"><img src="reread.png" alt="re:read" /></div>
+        <div class="caption">
+          <span class="title latin">re:read</span>
+          <span class="year">2026</span>
+        </div>
+      </div>
 
       <div class="design-entry">
         <div class="thumb" onclick="showDetail('issen', 'design')"><img src="issen.png" alt="ISSEN" /></div>
@@ -1117,7 +1183,7 @@
       setTimeout(cb, 300);
     }
 
-    const pages = ['home', 'projects', 'design', 'painting', 'photography', 'info', 'issen', 'kumamoto', 'feel', 'nuguna', 'painting-1', 'painting-2', 'painting-3', 'photo-1', 'photo-2'];
+    const pages = ['home', 'projects', 'design', 'painting', 'photography', 'info', 'issen', 'kumamoto', 'feel', 'nuguna', 'archive-zine', 'reread', 'painting-1', 'painting-2', 'painting-3', 'photo-1', 'photo-2'];
 
     function hidePage(name) {
       const el = document.getElementById('page-' + name);
