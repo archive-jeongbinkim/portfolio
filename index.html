@@ -12,15 +12,16 @@
     /* 이미지 확장자가 달라도 jpg/png/jpeg를 차례로 시도 */
     function imgFallback(img) {
       var exts = ['jpg', 'png', 'jpeg', 'JPG', 'PNG', 'JPEG'];
-      var m = img.getAttribute('src').match(/^(.*)\.([A-Za-z]+)$/);
+      var m = img.getAttribute('src').match(/^(.*)\.([A-Za-z]+)(\?.*)?$/);
       if (!m) return;
+      var q = m[3] || '';
       var tried = (img.dataset.tried || m[2]).split(',');
       if (tried.indexOf(m[2]) === -1) tried.push(m[2]);
       for (var i = 0; i < exts.length; i++) {
         if (tried.indexOf(exts[i]) === -1) {
           tried.push(exts[i]);
           img.dataset.tried = tried.join(',');
-          img.src = m[1] + '.' + exts[i];
+          img.src = m[1] + '.' + exts[i] + q;
           return;
         }
       }
@@ -943,8 +944,8 @@
       <div class="detail-img"><img src="reread_6.png" alt="re:read 06" onerror="imgFallback(this)" /></div>
       <div class="detail-img"><img src="reread_7.png" alt="re:read 07" onerror="imgFallback(this)" /></div>
       <div class="detail-img"><img src="reread_8.png" alt="re:read 08" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_9.png" alt="re:read 09" onerror="imgFallback(this)" /></div>
-      <div class="detail-img narrow"><img src="reread_10.png" alt="re:read 10" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img src="reread_9.png?v=2" alt="re:read 09" onerror="imgFallback(this)" /></div>
+      <div class="detail-img narrow"><img src="reread_10.png?v=2" alt="re:read 10" onerror="imgFallback(this)" /></div>
     </div>
   </div>
 
