@@ -155,8 +155,10 @@
   const cam           = document.getElementById('cam');
   const camToggle     = document.getElementById('camToggle');
 
-  const MIN_RATIO  = 1.0;
-  const MAX_RATIO  = 2.2;
+  const MIN_RATIO  = 1.05;  // 주먹 쥔 상태
+  const MAX_RATIO  = 1.72;  // 활짝 편 손 (실측 ~1.7~1.8, 예전 2.2는 도달 불가)
+  const SNAP_HI    = 0.94;  // 이 이상이면 100%로 붙임
+  const SNAP_LO    = 0.04;  // 이 이하면 0%로 붙임
   const LERP_K     = 0.12;
   const WRIST      = 0;
   const MID_MCP    = 9;
@@ -181,7 +183,9 @@
     let sum = 0;
     for (const idx of FINGERTIPS) sum += dist(lm[idx], lm[WRIST]);
     const ratio = (sum / FINGERTIPS.length) / palmSize;
-    return clamp((ratio - MIN_RATIO) / (MAX_RATIO - MIN_RATIO), 0, 1);
+    let v = clamp((ratio - MIN_RATIO) / (MAX_RATIO - MIN_RATIO), 0, 1);
+    if (v >= SNAP_HI) v = 1; else if (v <= SNAP_LO) v = 0;
+    return v;
   }
 
   function onResults(results) {
@@ -207,7 +211,10 @@
   function loop(tok) {
     if (!running || tok !== loopToken) return;
     requestAnimationFrame(() => loop(tok));
-    if (handPresent) seekRatio = lerp(seekRatio, targetRatio, LERP_K);
+    if (handPresent) {
+      seekRatio = lerp(seekRatio, targetRatio, LERP_K);
+      if (Math.abs(seekRatio - targetRatio) < 0.004) seekRatio = targetRatio;
+    }
     const dur = mainVideo.duration || 0;
     if (dur > 0) {
       const t = seekRatio * dur;
