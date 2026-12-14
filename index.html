@@ -489,10 +489,10 @@
     #page-painting-2 .dt-services { left: calc(50% - 53px + 43px); top: 194px; }
     #page-painting-2 .dt-credit   { left: calc(50% + 7px + 30px); }
     #page-painting-2 .detail-list { display:flex; flex-direction:column; align-items:center; margin:0; max-width:100%; }
-    #page-painting-2 .detail-img  { width: 200px; }
+    #page-painting-2 .detail-img  { width: clamp(240px, 32vw, 340px); }
     #page-painting-1 .dt-credit { left: calc(50% + 7px + 6px); }
     #page-painting-1 .detail-list { display: flex; flex-direction: column; align-items: center; margin: 0; max-width: 100%; }
-    #page-painting-1 .detail-img { width: clamp(333px, 50vw, 500px); margin: 0; }
+    #page-painting-1 .detail-img { width: clamp(333px, 72vw, 840px); margin: 0; }
     #page-nuguna .dt-services { left: calc(50% - 53px + 117px); top: 193px; }
     #page-nuguna .dt-credit   { left: calc(50% + 7px + 68px); top: 198px; }
     #page-nuguna .detail-list { width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; }
@@ -566,14 +566,14 @@
     #page-painting-3 .dt-name     { font-family: 'Pretendard', sans-serif; left: 50%; transform: translateX(-50%) rotate(0deg); }
     #page-painting-3 .dt-services { left: calc(50% - 53px + 60px - 17px); top: calc(191px + 6px); }
     #page-painting-3 .dt-credit   { left: calc(50% + 7px + 40px + 12px); top: 198px; }
-    #page-painting-3 .detail-list { max-width: 640px; margin-left: calc(50% - 320px); }
-    #page-painting-3 .detail-img  { width: 640px; }
+    #page-painting-3 .detail-list { max-width: 800px; margin-left: calc(50% - 400px); }
+    #page-painting-3 .detail-img  { width: 800px; }
 
     /* Painting-4 타이틀 오버라이드 */
     #page-painting-4 .dt-services { left: calc(50% - 53px + 48px); top: 194px; }
     #page-painting-4 .dt-credit   { left: calc(50% + 7px + 38px); top: 199px; }
     #page-painting-4 .detail-list { display: flex; flex-direction: column; align-items: center; margin: 0; max-width: 100%; }
-    #page-painting-4 .detail-img  { width: clamp(333px, 50vw, 500px); margin: 0; }
+    #page-painting-4 .detail-img  { width: clamp(333px, 72vw, 840px); margin: 0; }
 
     @media (max-width: 540px) {
       #page-painting-3 .detail-list { max-width: 333px; width: 100%; margin-left: auto; margin-right: auto; }
