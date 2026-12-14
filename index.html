@@ -495,6 +495,8 @@
     #page-painting-1 .detail-img { width: clamp(333px, 50vw, 500px); margin: 0; }
     #page-nuguna .dt-services { left: calc(50% - 53px + 117px); top: 193px; }
     #page-nuguna .dt-credit   { left: calc(50% + 7px + 68px); top: 198px; }
+    #page-nuguna .detail-list { width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; }
+    #page-nuguna .detail-img  { width: 100%; }
 
     /* Feel 타이틀 오버라이드 */
     #page-feel .dt-services { left: calc(50% - 53px + 100px); top: 191px; }
@@ -1312,7 +1314,14 @@
 
     let _current = 'home';
     let _isNavigating = false;
-    let _history = ['home']; // 내부 히스토리 스택
+    let _history = ['home']; // 내부 히스토리 스택 (앞으로 가기를 위해 뒤쪽 기록도 유지)
+    let _idx = 0;            // 현재 위치
+
+    const DETAIL_PARENT = {
+      'archive-zine':'design','reread':'design','issen':'design','kumamoto':'design','feel':'design','nuguna':'design',
+      'painting-1':'painting','painting-2':'painting','painting-3':'painting',
+      'photo-1':'photography','photo-2':'photography'
+    };
 
     function adjustMainHeight() {
       const stack = document.getElementById('imageStack');
@@ -1321,33 +1330,87 @@
       main.style.height = (stack.offsetTop + stack.offsetHeight + 250) + 'px';
     }
 
+    /* 상세 페이지면 부모(Design/Painting/Photography) 표시 갱신 */
+    function applyDetailParent(name) {
+      const p = DETAIL_PARENT[name];
+      if (!p) return;
+      _detailParent = p;
+      document.getElementById('detail-nav-parent').textContent = p.charAt(0).toUpperCase() + p.slice(1);
+    }
+
+    /* 새로고침해도 현재 페이지를 유지하기 위해 스택을 sessionStorage에 저장 */
+    function saveHistory() {
+      try { sessionStorage.setItem('navStack', JSON.stringify({ h: _history, i: _idx })); } catch (e) {}
+    }
+    function pageFromHash() {
+      const n = decodeURIComponent((location.hash || '').replace(/^#\/?/, ''));
+      return pages.includes(n) ? n : 'home';
+    }
+
     /* ── 내부 히스토리에 push ── */
     function pushHistory(name) {
+      _history.length = _idx + 1;   // 앞으로 가기 기록은 새 이동 시 버림 (브라우저와 동일)
       _history.push(name);
-      try { history.pushState({ i: _history.length - 1 }, ''); } catch (e) {}
+      _idx = _history.length - 1;
+      try { history.pushState({ i: _idx }, '', '#/' + name); } catch (e) {}
+      saveHistory();
     }
-    try { history.replaceState({ i: 0 }, ''); } catch (e) {}
 
-    /* ── 뒤로가기 ── */
-    let _lastBackAt = 0;
-    function goBack() {
-      if (_history.length <= 1) return;
+    /* ── 뒤로 / 앞으로 ── */
+    let _lastNavAt = 0;
+    function _throttled() {
       const now = Date.now();
-      if (now - _lastBackAt < 700) return; // 연속 스와이프/관성으로 여러 화면 넘어가는 것 방지
-      _lastBackAt = now;
-      history.back(); // 실제 화면 전환은 popstate에서 처리
+      if (now - _lastNavAt < 700) return true; // 관성 스와이프로 여러 화면 넘어가는 것 방지
+      _lastNavAt = now;
+      return false;
+    }
+    function goBack() {
+      if (_idx <= 0 || _throttled()) return;
+      history.back();     // 실제 화면 전환은 popstate에서 처리
+    }
+    function goForward() {
+      if (_idx >= _history.length - 1 || _throttled()) return;
+      history.forward();
     }
 
-    /* 브라우저 뒤로가기(스와이프 포함) → 한 화면만 이동 */
+    /* 브라우저 뒤로/앞으로(스와이프 포함) → 한 화면만 이동 */
     window.addEventListener('popstate', (e) => {
-      const target = (e.state && typeof e.state.i === 'number') ? e.state.i : 0;
-      if (target >= _history.length - 1) return;
-      _history.length = target + 1;
-      const prev = _history[target];
-      _lastBackAt = Date.now();
+      let target;
+      if (e.state && typeof e.state.i === 'number' && _history[e.state.i]) {
+        target = e.state.i;
+      } else {
+        // 주소창에서 #를 직접 바꾼 경우 등
+        const name = pageFromHash();
+        _history.length = _idx + 1;
+        _history.push(name);
+        target = _history.length - 1;
+        try { history.replaceState({ i: target }, '', '#/' + name); } catch (err) {}
+      }
+      _idx = target;
+      saveHistory();
+      _lastNavAt = Date.now();
       _isNavigating = true;
-      _navigateTo(prev, () => { _isNavigating = false; });
+      _navigateTo(_history[target], () => { _isNavigating = false; });
     });
+
+    /* ── 새로고침 복원: 현재 주소(#/page)의 페이지를 그대로 보여줌 ── */
+    (function restoreOnLoad() {
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+      const name = pageFromHash();
+      let saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem('navStack')); } catch (e) {}
+      const st = history.state;
+      if (saved && Array.isArray(saved.h) && st && typeof st.i === 'number' && saved.h[st.i] === name) {
+        _history = saved.h; _idx = st.i;           // 스택 그대로 복원 → 뒤로/앞으로도 이어짐
+      } else if (name === 'home') {
+        _history = ['home']; _idx = 0;
+      } else {
+        _history = ['home', name]; _idx = 1;       // 직접 주소로 들어온 경우
+      }
+      try { history.replaceState({ i: _idx }, '', name === 'home' ? (location.hash ? '#/home' : location.pathname + location.search) : '#/' + name); } catch (e) {}
+      saveHistory();
+      if (name !== 'home') window.addEventListener('DOMContentLoaded', () => _navigateTo(name), { once: true });
+    })();
 
     function _navigateTo(name, cb) {
       if (_current === name) { if (cb) cb(); return; }
@@ -1377,6 +1440,7 @@
           if (cb) cb();
         });
       } else {
+        applyDetailParent(name);
         goTo(name, () => { if (cb) cb(); });
       }
     }
@@ -1403,8 +1467,9 @@
       const dx = e.changedTouches[0].clientX - _touchStartX;
       const dy = e.changedTouches[0].clientY - _touchStartY;
       // 왼쪽→오른쪽 60px 이상, 수직 대비 1.2배
-      if (Math.abs(dx) > Math.abs(dy) * 1.2 && dx > 60) {
-        goBack();
+      if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx > 60) goBack();        // 오른쪽으로 스와이프 → 이전 페이지
+        else if (dx < -60) goForward(); // 왼쪽으로 스와이프 → 다시 앞으로
       }
     }, { passive: true });
 
@@ -1418,7 +1483,8 @@
       _wheelDeltaX += e.deltaX;
       clearTimeout(_wheelTimer);
       _wheelTimer = setTimeout(() => {
-        if (_wheelDeltaX < -220) goBack();
+        if (_wheelDeltaX < -220) goBack();        // 트랙패드 오른쪽 스와이프 → 이전
+        else if (_wheelDeltaX > 220) goForward(); // 트랙패드 왼쪽 스와이프 → 앞으로
         _wheelDeltaX = 0;
       }, 80);
     }, { passive: true });
