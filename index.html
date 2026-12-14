@@ -569,6 +569,12 @@
     #page-painting-3 .detail-list { max-width: 640px; margin-left: calc(50% - 320px); }
     #page-painting-3 .detail-img  { width: 640px; }
 
+    /* Painting-4 타이틀 오버라이드 */
+    #page-painting-4 .dt-services { left: calc(50% - 53px + 48px); top: 194px; }
+    #page-painting-4 .dt-credit   { left: calc(50% + 7px + 38px); top: 199px; }
+    #page-painting-4 .detail-list { display: flex; flex-direction: column; align-items: center; margin: 0; max-width: 100%; }
+    #page-painting-4 .detail-img  { width: clamp(333px, 50vw, 500px); margin: 0; }
+
     @media (max-width: 540px) {
       #page-painting-3 .detail-list { max-width: 333px; width: 100%; margin-left: auto; margin-right: auto; }
       #page-painting-3 .detail-img  { width: 100%; max-width: 333px; }
@@ -904,6 +910,18 @@
     </div>
   </div>
 
+  <!-- ══ PAINTING-4 DETAIL ══ -->
+  <div id="page-painting-4" class="detail-page">
+    <div class="detail-title-block">
+      <span class="dt-name" style="font-family:'Pretendard',sans-serif;">〈 흐려지고 합쳐지는 것 〉</span>
+      <span class="dt-services" style="font-style:italic;">Oil on muslin, 80*130</span>
+      <span class="dt-credit">Jeongbin Kim 2026</span>
+    </div>
+    <div class="detail-list">
+      <div class="detail-img"><img loading="lazy" decoding="async" src="painting_4.png" alt="흐려지고 합쳐지는 것" /></div>
+    </div>
+  </div>
+
   <!-- ══ KUMAMOTO DETAIL ══ -->
   <div id="page-kumamoto" class="detail-page">
     <div class="detail-title-block">
@@ -1018,6 +1036,17 @@
   <!-- ══ PAINTING ══ -->
   <div id="page-painting">
     <div class="painting-list">
+
+      <div class="painting-entry">
+        <div class="thumb" onclick="showDetail('painting-4', 'painting')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="painting4.png" alt="흐려지고 합쳐지는 것" /></div>
+        <div class="caption">
+          <div class="caption-left">
+            <span class="title">흐려지고 합쳐지는 것</span>
+            <span class="subtitle">Oil on muslin, 80*130</span>
+          </div>
+          <span class="year">2026</span>
+        </div>
+      </div>
 
       <div class="painting-entry">
         <div class="thumb" onclick="showDetail('painting-1', 'painting')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="painting1.jpg" alt="그릇 1" /></div>
@@ -1215,7 +1244,7 @@
       setTimeout(cb, 300);
     }
 
-    const pages = ['home', 'projects', 'design', 'painting', 'photography', 'info', 'issen', 'kumamoto', 'feel', 'nuguna', 'archive-zine', 'reread', 'painting-1', 'painting-2', 'painting-3', 'photo-1', 'photo-2'];
+    const pages = ['home', 'projects', 'design', 'painting', 'photography', 'info', 'issen', 'kumamoto', 'feel', 'nuguna', 'archive-zine', 'reread', 'painting-1', 'painting-2', 'painting-3', 'painting-4', 'photo-1', 'photo-2'];
 
     function hidePage(name) {
       const el = document.getElementById('page-' + name);
@@ -1319,7 +1348,7 @@
 
     const DETAIL_PARENT = {
       'archive-zine':'design','reread':'design','issen':'design','kumamoto':'design','feel':'design','nuguna':'design',
-      'painting-1':'painting','painting-2':'painting','painting-3':'painting',
+      'painting-1':'painting','painting-2':'painting','painting-3':'painting','painting-4':'painting',
       'photo-1':'photography','photo-2':'photography'
     };
 
