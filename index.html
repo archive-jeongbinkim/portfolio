@@ -38,6 +38,7 @@
     html::-webkit-scrollbar { display: none; }
 
     html, body {
+      overscroll-behavior-x: none; /* 트랙패드 스와이프로 사이트 밖으로 나가는 것 방지 */
       background: #ffffff;
       color: #1a1a1a;
       font-family: Helvetica, Arial, sans-serif;
@@ -602,7 +603,7 @@
       .detail-nav-right { top: 19px; right: 20px; }
       .detail-page { padding: 0 20px; padding-bottom: 80px; }
       .detail-title-block { margin-left: 0; }
-      .detail-list { margin-left: 0; max-width: 100%; }
+      .detail-list { margin-left: 0; max-width: 100%; gap: 24px; }
       .detail-img { width: 100%; }
     }
     /* ═══════════════════════════════
@@ -740,11 +741,11 @@
   <div id="page-home">
     <main id="main">
       <div class="image-stack" id="imageStack">
-        <div class="image-item animate"><img src="img5_silver.png"         alt="Silver Pitcher" /></div>
-        <div class="image-item animate"><img src="img3_ceramic.png"        alt="Ceramic Decanter" /></div>
-        <div class="image-item animate"><img src="img2_nautilus.png"       alt="Nautilus Shell Vessel" /></div>
-        <div class="image-item animate"><img src="img4_glass.png"          alt="Glass Vessel" /></div>
-        <div class="image-item animate"><img src="img1_spotted_bottle.png" alt="Spotted Perfume Bottle" /></div>
+        <div class="image-item animate"><img decoding="async" src="img5_silver.png"         alt="Silver Pitcher" /></div>
+        <div class="image-item animate"><img decoding="async" src="img3_ceramic.png"        alt="Ceramic Decanter" /></div>
+        <div class="image-item animate"><img decoding="async" src="img2_nautilus.png"       alt="Nautilus Shell Vessel" /></div>
+        <div class="image-item animate"><img decoding="async" src="img4_glass.png"          alt="Glass Vessel" /></div>
+        <div class="image-item animate"><img decoding="async" src="img1_spotted_bottle.png" alt="Spotted Perfume Bottle" /></div>
       </div>
     </main>
   </div>
@@ -766,14 +767,14 @@
       <span class="dt-credit">Jeongbin Kim 2026</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="issen_1.jpg" alt="ISSEN 01" /></div>
-      <div class="detail-img"><img src="issen_2.jpg" alt="ISSEN 02" /></div>
-      <div class="detail-img"><img src="issen_3.jpg" alt="ISSEN 03" /></div>
-      <div class="detail-img"><img src="issen_4.jpg" alt="ISSEN 04" /></div>
-      <div class="detail-img"><img src="issen_5.jpg" alt="ISSEN 05" /></div>
-      <div class="detail-img"><img src="issen_6.jpg" alt="ISSEN 06" /></div>
-      <div class="detail-img"><img src="issen_7.jpg" alt="ISSEN 07" /></div>
-      <div class="detail-img"><img src="issen_8.jpg" alt="ISSEN 08" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_1.jpg" alt="ISSEN 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_2.jpg" alt="ISSEN 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_3.jpg" alt="ISSEN 03" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_4.jpg" alt="ISSEN 04" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_5.jpg" alt="ISSEN 05" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_6.jpg" alt="ISSEN 06" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_7.jpg" alt="ISSEN 07" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="issen_8.jpg" alt="ISSEN 08" /></div>
     </div>
   </div>
 
@@ -785,23 +786,23 @@
       <span class="dt-credit">Jeongbin Kim 2025</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="feel_1.jpg" alt="Feel 01" /></div>
-      <div class="detail-img"><img src="feel_2.jpg" alt="Feel 02" /></div>
-      <div class="detail-img"><img src="feel_3.jpg" alt="Feel 03" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="feel_1.jpg" alt="Feel 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="feel_2.jpg" alt="Feel 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="feel_3.jpg" alt="Feel 03" /></div>
       <div class="detail-hscroll">
         <div class="detail-hscroll-inner">
-          <div class="detail-hscroll-img"><img src="feel_h1.jpg" alt="Feel H01" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h2.jpg" alt="Feel H02" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h3.jpg" alt="Feel H03" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h4.jpg" alt="Feel H04" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h5.jpg" alt="Feel H05" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h6.jpg" alt="Feel H06" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h7.jpg" alt="Feel H07" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h8.jpg" alt="Feel H08" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h9.jpg" alt="Feel H09" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h10.jpg" alt="Feel H10" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h11.jpg" alt="Feel H11" /></div>
-          <div class="detail-hscroll-img"><img src="feel_h12.jpg" alt="Feel H12" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h1.jpg" alt="Feel H01" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h2.jpg" alt="Feel H02" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h3.jpg" alt="Feel H03" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h4.jpg" alt="Feel H04" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h5.jpg" alt="Feel H05" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h6.jpg" alt="Feel H06" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h7.jpg" alt="Feel H07" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h8.jpg" alt="Feel H08" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h9.jpg" alt="Feel H09" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h10.jpg" alt="Feel H10" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h11.jpg" alt="Feel H11" /></div>
+          <div class="detail-hscroll-img"><img loading="lazy" decoding="async" src="feel_h12.jpg" alt="Feel H12" /></div>
         </div>
       </div>
     </div>
@@ -815,7 +816,7 @@
       <span class="dt-credit">Jeongbin Kim 2025</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="nuguna_1.jpg" alt="누구나 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="nuguna_1.jpg" alt="누구나 01" /></div>
     </div>
   </div>
 
@@ -828,7 +829,7 @@
       <span class="dt-credit">Jeongbin Kim 2025</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="painting_1.jpg" alt="그릇 1" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="painting_1.jpg" alt="그릇 1" /></div>
     </div>
   </div>
 
@@ -841,8 +842,8 @@
       <span class="dt-credit">Jeongbin Kim 2025</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="painting_2a.jpg" alt="경계를 지우는 방식 01" /></div>
-      <div class="detail-img"><img src="painting_2b.jpg" alt="경계를 지우는 방식 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="painting_2a.jpg" alt="경계를 지우는 방식 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="painting_2b.jpg" alt="경계를 지우는 방식 02" /></div>
     </div>
   </div>
 
@@ -854,18 +855,18 @@
       <span class="dt-credit">2026</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="photo1_1.jpg" alt="mt.Aso 01" /></div>
-      <div class="detail-img"><img src="photo1_2.jpg" alt="mt.Aso 02" /></div>
-      <div class="detail-img"><img src="photo1_3.jpg" alt="mt.Aso 03" /></div>
-      <div class="detail-img"><img src="photo1_4.jpg" alt="mt.Aso 04" /></div>
-      <div class="detail-img"><img src="photo1_5.jpg" alt="mt.Aso 05" /></div>
-      <div class="detail-img"><img src="photo1_6.jpg" alt="mt.Aso 06" /></div>
-      <div class="detail-img"><img src="photo1_7.jpg" alt="mt.Aso 07" /></div>
-      <div class="detail-img"><img src="photo1_8.jpg" alt="mt.Aso 08" /></div>
-      <div class="detail-img"><img src="photo1_9.jpg" alt="mt.Aso 09" /></div>
-      <div class="detail-img"><img src="photo1_10.jpg" alt="mt.Aso 10" /></div>
-      <div class="detail-img"><img src="photo1_11.jpg" alt="mt.Aso 11" /></div>
-      <div class="detail-img"><img src="photo1_12.jpg" alt="mt.Aso 12" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_1.jpg" alt="mt.Aso 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_2.jpg" alt="mt.Aso 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_3.jpg" alt="mt.Aso 03" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_4.jpg" alt="mt.Aso 04" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_5.jpg" alt="mt.Aso 05" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_6.jpg" alt="mt.Aso 06" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_7.jpg" alt="mt.Aso 07" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_8.jpg" alt="mt.Aso 08" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_9.jpg" alt="mt.Aso 09" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_10.jpg" alt="mt.Aso 10" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_11.jpg" alt="mt.Aso 11" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo1_12.jpg" alt="mt.Aso 12" /></div>
     </div>
   </div>
 
@@ -877,12 +878,12 @@
       <span class="dt-credit">2024</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="photo2_1.jpg" alt="Pyeongtaek 01" /></div>
-      <div class="detail-img"><img src="photo2_2.jpg" alt="Pyeongtaek 02" /></div>
-      <div class="detail-img"><img src="photo2_3.jpg" alt="Pyeongtaek 03" /></div>
-      <div class="detail-img"><img src="photo2_4.jpg" alt="Pyeongtaek 04" /></div>
-      <div class="detail-img"><img src="photo2_5.jpg" alt="Pyeongtaek 05" /></div>
-      <div class="detail-img"><img src="photo2_6.jpg" alt="Pyeongtaek 06" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_1.jpg" alt="Pyeongtaek 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_2.jpg" alt="Pyeongtaek 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_3.jpg" alt="Pyeongtaek 03" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_4.jpg" alt="Pyeongtaek 04" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_5.jpg" alt="Pyeongtaek 05" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="photo2_6.jpg" alt="Pyeongtaek 06" /></div>
     </div>
   </div>
 
@@ -894,7 +895,7 @@
       <span class="dt-credit">Jeongbin Kim 2025</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="painting_3.jpg" alt="FEEL FEEL FEEL! 을 위한 흔적" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="painting_3.jpg" alt="FEEL FEEL FEEL! 을 위한 흔적" /></div>
     </div>
   </div>
 
@@ -906,11 +907,11 @@
       <span class="dt-credit">Jeongbin Kim 2026</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="kumamoto_1.jpg" alt="Kumamoto 01" /></div>
-      <div class="detail-img"><img src="kumamoto_2.jpg" alt="Kumamoto 02" /></div>
-      <div class="detail-img"><img src="kumamoto_3.jpg" alt="Kumamoto 03" /></div>
-      <div class="detail-img"><img src="kumamoto_4.jpg" alt="Kumamoto 04" /></div>
-      <div class="detail-img"><img src="kumamoto_5.jpg" alt="Kumamoto 05" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="kumamoto_1.jpg" alt="Kumamoto 01" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="kumamoto_2.jpg" alt="Kumamoto 02" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="kumamoto_3.jpg" alt="Kumamoto 03" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="kumamoto_4.jpg" alt="Kumamoto 04" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="kumamoto_5.jpg" alt="Kumamoto 05" /></div>
     </div>
   </div>
 
@@ -922,9 +923,14 @@
       <span class="dt-credit">Jeongbin Kim 2026</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img"><img src="archive_zine_1.png" alt="Archive zine_1 01" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="archive_zine_2.png" alt="Archive zine_1 02" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="archive_zine_3.png" alt="Archive zine_1 03" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_1.png" alt="Archive zine_1 01" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_2.png" alt="Archive zine_1 02" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_3.png" alt="Archive zine_1 03" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_4.png" alt="Archive zine_1 04" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_5.png" alt="Archive zine_1 05" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_6.png" alt="Archive zine_1 06" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_7.png" alt="Archive zine_1 07" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="archive_zine_8.png" alt="Archive zine_1 08" onerror="imgFallback(this)" /></div>
     </div>
   </div>
 
@@ -936,16 +942,16 @@
       <span class="dt-credit">Jeongbin Kim 2026</span>
     </div>
     <div class="detail-list">
-      <div class="detail-img narrow"><img src="reread_1.png" alt="re:read 01" onerror="imgFallback(this)" /></div>
-      <div class="detail-img narrow"><img src="reread_2.png" alt="re:read 02" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_3.png" alt="re:read 03" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_4.png" alt="re:read 04" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_5.png" alt="re:read 05" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_6.png" alt="re:read 06" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_7.png" alt="re:read 07" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_8.png" alt="re:read 08" onerror="imgFallback(this)" /></div>
-      <div class="detail-img"><img src="reread_9.png?v=2" alt="re:read 09" onerror="imgFallback(this)" /></div>
-      <div class="detail-img narrow"><img src="reread_10.png?v=2" alt="re:read 10" onerror="imgFallback(this)" /></div>
+      <div class="detail-img narrow"><img loading="lazy" decoding="async" src="reread_1.png" alt="re:read 01" onerror="imgFallback(this)" /></div>
+      <div class="detail-img narrow"><img loading="lazy" decoding="async" src="reread_2.png" alt="re:read 02" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_3.png" alt="re:read 03" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_4.png" alt="re:read 04" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_5.png" alt="re:read 05" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_6.png" alt="re:read 06" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_7.png" alt="re:read 07" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_8.png" alt="re:read 08" onerror="imgFallback(this)" /></div>
+      <div class="detail-img"><img loading="lazy" decoding="async" src="reread_9.png?v=2" alt="re:read 09" onerror="imgFallback(this)" /></div>
+      <div class="detail-img narrow"><img loading="lazy" decoding="async" src="reread_10.png?v=2" alt="re:read 10" onerror="imgFallback(this)" /></div>
     </div>
   </div>
 
@@ -954,7 +960,7 @@
     <div class="design-list">
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('archive-zine', 'design')"><img src="archive_zine.png" alt="Archive zine_1" onerror="imgFallback(this)" /></div>
+        <div class="thumb" onclick="showDetail('archive-zine', 'design')"><img loading="lazy" decoding="async" src="archive_zine.png" alt="Archive zine_1" onerror="imgFallback(this)" /></div>
         <div class="caption">
           <span class="title latin">Archive zine_1</span>
           <span class="year">2026</span>
@@ -962,7 +968,7 @@
       </div>
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('reread', 'design')"><img src="reread.png" alt="re:read_knulp" onerror="imgFallback(this)" /></div>
+        <div class="thumb" onclick="showDetail('reread', 'design')"><img loading="lazy" decoding="async" src="reread.png" alt="re:read_knulp" onerror="imgFallback(this)" /></div>
         <div class="caption">
           <span class="title latin">re:read_knulp</span>
           <span class="year">2026</span>
@@ -970,7 +976,7 @@
       </div>
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('issen', 'design')"><img src="issen.png" alt="ISSEN" /></div>
+        <div class="thumb" onclick="showDetail('issen', 'design')"><img loading="lazy" decoding="async" src="issen.png" alt="ISSEN" /></div>
         <div class="caption">
           <span class="title latin">ISSEN</span>
           <span class="year">2026</span>
@@ -978,7 +984,7 @@
       </div>
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('kumamoto', 'design')"><img src="kumamoto.png" alt="Kumamoto" /></div>
+        <div class="thumb" onclick="showDetail('kumamoto', 'design')"><img loading="lazy" decoding="async" src="kumamoto.png" alt="Kumamoto" /></div>
         <div class="caption">
           <span class="title latin">Kumamoto</span>
           <span class="year">2026</span>
@@ -986,7 +992,7 @@
       </div>
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('feel', 'design')"><img src="feel.jpg" alt="Make People FEEL FEEL FEEL !" /></div>
+        <div class="thumb" onclick="showDetail('feel', 'design')"><img loading="lazy" decoding="async" src="feel.jpg" alt="Make People FEEL FEEL FEEL !" /></div>
         <div class="caption">
           <span class="title latin">Make People FEEL FEEL FEEL !</span>
           <span class="year">2025</span>
@@ -994,7 +1000,7 @@
       </div>
 
       <div class="design-entry">
-        <div class="thumb" onclick="showDetail('nuguna', 'design')"><img src="nuguna.jpg" alt="누구나 마음속에 캐릭터 하나쯤은 품고 산다" /></div>
+        <div class="thumb" onclick="showDetail('nuguna', 'design')"><img loading="lazy" decoding="async" src="nuguna.jpg" alt="누구나 마음속에 캐릭터 하나쯤은 품고 산다" /></div>
         <div class="caption">
           <span class="title">누구나 마음속에 캐릭터 하나쯤은 품고 산다</span>
           <span class="year">2025</span>
@@ -1009,7 +1015,7 @@
     <div class="painting-list">
 
       <div class="painting-entry">
-        <div class="thumb" onclick="showDetail('painting-1', 'painting')" style="cursor:pointer;"><img src="painting1.jpg" alt="그릇 1" /></div>
+        <div class="thumb" onclick="showDetail('painting-1', 'painting')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="painting1.jpg" alt="그릇 1" /></div>
         <div class="caption">
           <div class="caption-left">
             <span class="title">그릇 1</span>
@@ -1020,7 +1026,7 @@
       </div>
 
       <div class="painting-entry">
-        <div class="thumb" onclick="showDetail('painting-2', 'painting')" style="cursor:pointer;"><img src="painting2.jpg" alt="경계를 지우는 방식" /></div>
+        <div class="thumb" onclick="showDetail('painting-2', 'painting')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="painting2.jpg" alt="경계를 지우는 방식" /></div>
         <div class="caption">
           <div class="caption-left">
             <span class="title">경계를 지우는 방식</span>
@@ -1031,7 +1037,7 @@
       </div>
 
       <div class="painting-entry">
-        <div class="thumb" onclick="showDetail('painting-3', 'painting')" style="cursor:pointer;"><img src="painting3.jpg" alt="FEEL FEEL FEEL! 을 위한 흔적" /></div>
+        <div class="thumb" onclick="showDetail('painting-3', 'painting')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="painting3.jpg" alt="FEEL FEEL FEEL! 을 위한 흔적" /></div>
         <div class="caption">
           <div class="caption-left">
             <span class="title latin">FEEL FEEL FEEL! 을 위한 흔적</span>
@@ -1049,7 +1055,7 @@
     <div class="photography-list">
 
       <div class="photography-entry">
-        <div class="thumb" onclick="showDetail('photo-1', 'photography')" style="cursor:pointer;"><img src="photo1.jpg" alt="mt.Aso, Kumamoto, Japan" /></div>
+        <div class="thumb" onclick="showDetail('photo-1', 'photography')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="photo1.jpg" alt="mt.Aso, Kumamoto, Japan" /></div>
         <div class="caption">
           <span class="title">mt.Aso, Kumamoto, Japan</span>
           <span class="year">2026</span>
@@ -1057,7 +1063,7 @@
       </div>
 
       <div class="photography-entry">
-        <div class="thumb" onclick="showDetail('photo-2', 'photography')" style="cursor:pointer;"><img src="photo2.jpg" alt="Pyeongtaek, Korea" /></div>
+        <div class="thumb" onclick="showDetail('photo-2', 'photography')" style="cursor:pointer;"><img loading="lazy" decoding="async" src="photo2.jpg" alt="Pyeongtaek, Korea" /></div>
         <div class="caption">
           <span class="title">Pyeongtaek, Korea</span>
           <span class="year">2024</span>
@@ -1315,16 +1321,30 @@
     /* ── 내부 히스토리에 push ── */
     function pushHistory(name) {
       _history.push(name);
+      try { history.pushState({ i: _history.length - 1 }, ''); } catch (e) {}
     }
+    try { history.replaceState({ i: 0 }, ''); } catch (e) {}
 
     /* ── 뒤로가기 ── */
+    let _lastBackAt = 0;
     function goBack() {
       if (_history.length <= 1) return;
-      _history.pop(); // 현재 페이지 제거
-      const prev = _history[_history.length - 1];
+      const now = Date.now();
+      if (now - _lastBackAt < 700) return; // 연속 스와이프/관성으로 여러 화면 넘어가는 것 방지
+      _lastBackAt = now;
+      history.back(); // 실제 화면 전환은 popstate에서 처리
+    }
+
+    /* 브라우저 뒤로가기(스와이프 포함) → 한 화면만 이동 */
+    window.addEventListener('popstate', (e) => {
+      const target = (e.state && typeof e.state.i === 'number') ? e.state.i : 0;
+      if (target >= _history.length - 1) return;
+      _history.length = target + 1;
+      const prev = _history[target];
+      _lastBackAt = Date.now();
       _isNavigating = true;
       _navigateTo(prev, () => { _isNavigating = false; });
-    }
+    });
 
     function _navigateTo(name, cb) {
       if (_current === name) { if (cb) cb(); return; }
@@ -1395,7 +1415,7 @@
       _wheelDeltaX += e.deltaX;
       clearTimeout(_wheelTimer);
       _wheelTimer = setTimeout(() => {
-        if (_wheelDeltaX < -130) goBack();
+        if (_wheelDeltaX < -220) goBack();
         _wheelDeltaX = 0;
       }, 80);
     }, { passive: true });
